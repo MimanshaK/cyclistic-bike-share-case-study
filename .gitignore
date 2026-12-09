@@ -1,0 +1,8 @@
+raw_data/
+cleaned_data/
+dashboard/*.pbix
+
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
