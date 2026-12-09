@@ -1,6 +1,8 @@
 /*
+-- ==========================================================
 Cyclistic Bike-Share Case Study
 File: 01_data_validation.sql
+-- ==========================================================
 
 Purpose:
 Validate the consolidated trip records before cleaning.
@@ -23,17 +25,18 @@ Source:
 cyclistic-analytics.cyclistic.trips_master
 */
 
-
+-- ==========================================================
 -- 1. Total records and distinct ride IDs
-
+-- ==========================================================
 SELECT
     COUNT(*) AS total_records,
     COUNT(DISTINCT ride_id) AS unique_ride_ids,
     COUNT(*) - COUNT(DISTINCT ride_id) AS duplicate_records
 FROM `cyclistic-analytics.cyclistic.trips_master`;
 
-
+-- ==========================================================
 -- 2. Missing values
+-- ==========================================================
 
 SELECT
     COUNTIF(ride_id IS NULL OR TRIM(ride_id) = '') AS missing_ride_id,
@@ -46,7 +49,9 @@ SELECT
 FROM `cyclistic-analytics.cyclistic.trips_master`;
 
 
+-- ==========================================================
 -- 3. Duplicate ride IDs
+-- ==========================================================
 
 SELECT
     ride_id,
@@ -57,7 +62,9 @@ HAVING COUNT(*) > 1
 ORDER BY occurrence_count DESC;
 
 
+-- ==========================================================
 -- 4. Timestamp validity
+-- ==========================================================
 
 SELECT
     COUNTIF(started_at IS NULL) AS missing_start_time,
@@ -68,7 +75,9 @@ SELECT
 FROM `cyclistic-analytics.cyclistic.trips_master`;
 
 
+-- ==========================================================
 -- 5. Ride duration validity
+-- ==========================================================
 
 SELECT
     COUNT(*) AS total_records,
@@ -79,7 +88,9 @@ SELECT
 FROM `cyclistic-analytics.cyclistic.trips_master`;
 
 
+-- ==========================================================
 -- 6. Coordinate validity
+-- ==========================================================
 
 SELECT
     COUNTIF(start_lat IS NULL OR start_lng IS NULL) AS missing_start_coordinates,
@@ -91,7 +102,9 @@ SELECT
 FROM `cyclistic-analytics.cyclistic.trips_master`;
 
 
+-- ==========================================================
 -- 7. Rider and bike categories
+-- ==========================================================
 
 SELECT
     member_casual,
@@ -102,7 +115,9 @@ GROUP BY member_casual, rideable_type
 ORDER BY member_casual, total_rides DESC;
 
 
+-- ==========================================================
 -- 8. Monthly record distribution
+-- ==========================================================
 
 SELECT
     source_month,
@@ -112,7 +127,9 @@ GROUP BY source_month
 ORDER BY source_month;
 
 
+-- ==========================================================
 -- 9. Monthly schema consistency
+-- ==========================================================
 
 SELECT
     table_name,
@@ -128,3 +145,5 @@ WHERE REGEXP_CONTAINS(
 )
 GROUP BY table_name
 ORDER BY table_name;
+
+-- END OF DATA CLEANING SCRIPT
