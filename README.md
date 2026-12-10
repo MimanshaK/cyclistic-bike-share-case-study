@@ -245,6 +245,13 @@ These findings provide a foundation for developing and testing targeted membersh
 
 The proposed initiatives would require further evaluation using campaign engagement, membership and conversion data to establish their effectiveness.
 
+## Full Project Documentation
+
+For a detailed walkthrough of the project methodology, data validation,
+cleaning, SQL analysis, exploratory findings and recommendations:
+
+[View Full Project Documentation (PDF)](documentation/Cyclistic_Project_Documentation.pdf)
+
 ---
 
 **Project:** Cyclistic Bike-Share Case Study  
