@@ -19,18 +19,27 @@ REPORTING PERIOD
 November 1, 2025 - October 31, 2026
 
 REPORTING PERIOD FILTER
-Based on DATE(started_at), using timestamps as recorded
-in the source data. The timezone has not been independently
-verified, so no timezone conversion is applied.
+Based on DATE(started_at), with timestamps interpreted
+as local Chicago time for this analysis.
+
+TIME INTERPRETATION
+
+Timestamps are treated as local Chicago time, consistent
+with the observed 08:00 and 17:00 activity peaks and the
+29 invalid-duration records occurring during the November
+2, 2025 Chicago daylight-saving fallback.
+
+No timezone conversion is applied in this analysis.
 
 DATA NOTES
 1. trips_valid contains 6,294,387 records.
 2. 35 duplicate ride IDs were removed when creating
    trips_cleaned.
 3. 29 records with ended_at <= started_at are excluded
-   from trips_valid. These records occur around the
-   November 2, 2025 daylight-saving transition and cannot
-   be reliably reconstructed without timezone-offset data.
+   from trips_valid. These records occur on November 2,
+   2025, during the Chicago daylight-saving fallback.
+   Their original time sequence cannot be reliably reconstructed
+   without explicit UTC offset fields in the source timestamps.
 4. Rides exceeding 24 hours are retained.
 5. Missing station information is retained in the main
    dataset. Station analyses exclude records without
@@ -168,7 +177,8 @@ METRICS:
 - Percentage of rides within each rider category
 
 TIME HANDLING:
-Day classification uses started_at as recorded.
+Day classification uses started_at, interpreted as
+local Chicago time for this analysis.
 No timezone conversion is applied.
 */
 
@@ -244,7 +254,8 @@ METRICS:
 - Total rides
 
 TIME HANDLING:
-Hour is extracted from started_at as recorded.
+Hour is extracted from started_at, interpreted as
+local Chicago time for this analysis.
 No timezone conversion is applied.
 */
 

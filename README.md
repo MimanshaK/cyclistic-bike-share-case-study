@@ -40,7 +40,7 @@ Key data preparation decisions:
 
 - Removed 35 excess records associated with duplicate ride IDs.
 - Excluded 29 records where the end timestamp was not later than the start timestamp from the analytical view.
-- Retained rides exceeding 24 hours for separate investigation.
+- Retained rides exceeding 24 hours (4,056 casual and 1,072 member rides); the median is reported alongside the average to limit their influence.
 - Preserved records with missing station information rather than removing them from the entire dataset.
 
 The standard SQL analysis uses `trips_valid`, filtered to the reporting period of November 1, 2025, through October 31, 2026.
@@ -102,8 +102,8 @@ Casual riders record longer average ride durations than annual members.
 
 | Rider Category | Average Duration | Median Duration |
 |---|---:|---:|
-| Casual | 20.13 minutes | 10 minutes |
-| Annual Members | 12.26 minutes | 8 minutes |
+| Casual | 20.12 minutes | 10.7 minutes |
+| Annual Members | 12.26 minutes | 8.5 minutes |
 
 Casual riders recorded longer average ride durations in all 12 months of the reporting period.
 
@@ -198,14 +198,13 @@ Communicates the key behavioural findings and proposed marketing experiments.
 ## 9. Analytical Considerations
 
 - The reporting period covers rides with `DATE(started_at)` between November 1, 2025, and October 31, 2026.
-- Timestamps are analysed as recorded in the source data. The source timezone has not been independently verified, and no timezone conversion is applied in the SQL analysis.
+- Timestamps are interpreted as local Chicago time, consistent with the observed 08:00 and 17:00 activity peaks and the 29 invalid-duration records occurring during the November 2, 2025 Chicago daylight-saving fallback. No timezone conversion is applied in the SQL analysis.
 - The unit of analysis is an individual ride; the dataset does not provide unique customer identifiers.
-- Straight-line distance estimates are based on station coordinates and do not represent actual cycling route distances.
+- Straight-line distance estimates are based on the recorded start and end coordinates and do not represent actual cycling route distances.
 - Ride-duration averages and medians are interpreted with consideration for unusually long rides.
 - Some analyses use smaller populations because they require additional conditions, such as valid coordinates or non-null station information.
 
 ## 10. Limitations
-
 - The dataset does not contain trip-purpose information.
 - Unique rider identities are unavailable, so individual repeat behaviour cannot be reliably tracked.
 - The analysis cannot establish why a rider chooses casual or annual membership.
@@ -217,6 +216,9 @@ Communicates the key behavioural findings and proposed marketing experiments.
 
 ```text
 Cyclistic-Bike-Share-Case-Study/
+│
+├── documentation/
+│   └── Cyclistic_Project_Documentation.pdf
 │
 ├── scripts/
 │   ├── 01_data_validation.sql
